@@ -60,7 +60,7 @@ La ruta estática de retorno de FortiGate hacia 10.21.40.0/26 utiliza el siguien
 
 ---
 
-## 1. Direccionamiento y conectividad base (1 punto)
+## 1. Direccionamiento y conectividad base
 
 Los equipos de red se identifican con la matrícula: FGT-20252140 e ISP-20252140. Se verificó el direccionamiento de las interfaces, la ruta de retorno, la conectividad ICMP y la disponibilidad del servidor Apache y de MariaDB.
 
@@ -138,7 +138,7 @@ Los equipos de red se identifican con la matrícula: FGT-20252140 e ISP-20252140
 
 ---
 
-## 2. Publicación del servidor mediante VIP (2 puntos)
+## 2. Publicación del servidor mediante VIP
 
 Se creó una IP virtual en la WAN para publicar únicamente HTTP mediante Port Forwarding. La política PUBLICACION-DVWA permite el servicio HTTP desde port3 hacia port2, con destino a la VIP, inspección Proxy-based y NAT de origen deshabilitado.
 
@@ -205,7 +205,7 @@ El acceso legítimo a DVWA fue exitoso. El escaneo completo TCP identificó un �
 
 ---
 
-## 3. Protección WAF (2 puntos)
+## 3. Protección WAF
 
 El perfil WAF-DVWA-20252140 se aplicó a PUBLICACION-DVWA utilizando inspección Proxy-based. Se activaron las firmas de SQL Injection y Cross Site Scripting, incluidas sus variantes Extended, con acción Block. Durante las pruebas se verificó el acceso legítimo a la aplicación y el bloqueo de solicitudes maliciosas.
 
@@ -270,7 +270,7 @@ El perfil WAF-DVWA-20252140 se aplicó a PUBLICACION-DVWA utilizando inspección
 
 ---
 
-## 4. IPS y cuarentena automática (2 puntos)
+## 4. IPS y cuarentena automática
 
 Se creó el sensor IPS-DVWA-20252140 y se aplicó a la regla PUBLICACION-DVWA. La firma HTTP.URI.SQL.Injection se configuró con acción Quarantine durante cinco minutos. Las evidencias demuestran la detección del ataque, su descarte y la incorporación automática de la dirección de Kali al monitor de cuarentena.
 
@@ -322,7 +322,7 @@ Se creó el sensor IPS-DVWA-20252140 y se aplicó a la regla PUBLICACION-DVWA. L
 
 ---
 
-## 5. Protección DoS (2 puntos)
+## 5. Protección DoS
 
 La política DOS-DVWA-20252140 inspecciona el tráfico entrante por port3 dirigido al objeto ADDR-VIP-DVWA (10.21.40.67/32). Se habilitaron las anomalías tcp_syn_flood y tcp_port_scan en modo Block y con registro de eventos. Los umbrales se ajustaron al entorno de laboratorio.
 
@@ -401,7 +401,7 @@ La prueba de escaneo controlado desde Kali y los registros de FortiGate document
 
 ---
 
-## 6. Documentación y archivos de configuración (1 punto)
+## 6. Documentación y archivos de configuración
 
 | Archivo | Contenido |
 |---|---|
