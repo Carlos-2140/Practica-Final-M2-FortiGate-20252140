@@ -1,0 +1,74 @@
+INSTALACIÓN Y CONFIGURACIÓN DE DVWA EN UBUNTU SERVER 24.04.5 LTS
+Práctica Final - Laboratorio M2 - GNS3
+Protección de un servidor web publicado
+
+Estudiante: Carlos Ariel
+Matrícula: 20252140
+Equipo: WEB-DVWA
+Interfaz: ens3
+IP DMZ: 10.21.40.130/26
+Máscara: 255.255.255.192
+Gateway: 10.21.40.129
+VIP HTTP: 10.21.40.67:80
+
+NOTA: Este archivo reúne los comandos recuperados de la documentación
+previa de la práctica. No es una exportación automática del historial
+ni un registro exhaustivo de todos los comandos ejecutados.
+
+1. CONFIGURACIÓN DE RED MEDIANTE NETPLAN
+--------------------------------------------------
+sudo cp /etc/netplan/50-cloud-init.yaml /root/netplan-original.bak
+sudo nano /etc/netplan/50-cloud-init.yaml
+sudo chmod 600 /etc/netplan/50-cloud-init.yaml
+sudo netplan apply
+ip -br a
+ip route
+ping -c 4 8.8.8.8
+ping -c 4 github.com
+
+La conexión NAT temporal se utilizó para descargar los paquetes.
+El servidor quedó conectado a la DMZ de FortiGate con la dirección
+10.21.40.130/26 y la puerta de enlace 10.21.40.129.
+
+2. INSTALACIÓN DE APACHE, PHP Y MARIADB
+--------------------------------------------------
+sudo apt update
+sudo apt install -y apache2 mariadb-server mariadb-client php php-mysqli php-gd libapache2-mod-php
+
+3. INSTALACIÓN DE DVWA
+--------------------------------------------------
+cd /var/www/html
+sudo git clone https://github.com/digininja/DVWA.git dvwa
+ls -l /var/www/html/dvwa
+
+4. MARIADB: CREAR BASE DE DATOS Y USUARIO
+--------------------------------------------------
+sudo mariadb
+
+Dentro de MariaDB:
+CREATE DATABASE dvwa;
+CREATE USER 'dvwa'@'localhost' IDENTIFIED BY 'TU_PASSWORD_PRIVADO';
+GRANT ALL PRIVILEGES ON dvwa.* TO 'dvwa'@'localhost';
+FLUSH PRIVILEGES;
+SHOW DATABASES;
+EXIT;
+
+5. CONFIGURACIÓN WEB Y RESULTADOS
+--------------------------------------------------
+Aplicación: DVWA (Damn Vulnerable Web Application)
+Directorio: /var/www/html/dvwa
+Servidor web: Apache2
+Base de datos: dvwa (MariaDB)
+Usuario de base de datos: dvwa
+Puerto publicado: TCP/80
+URL desde Kali: http://10.21.40.67/dvwa/login.php
+
+La inicialización de la base de datos se completó mediante la opción
+Create / Reset Database de DVWA. Se comprobó el inicio de sesión y
+el acceso al servicio HTTP publicado mediante la VIP de FortiGate.
+
+SEGURIDAD
+--------------------------------------------------
+La contraseña real de MariaDB no se incluye en este documento.
+TU_PASSWORD_PRIVADO representa el valor privado omitido.
+DVWA se utiliza exclusivamente en el entorno aislado de GNS3.
